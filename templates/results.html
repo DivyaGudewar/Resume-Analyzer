@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+            padding: 10px;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .download-btn {
+            display: block;
+            text-align: center;
+            margin: 25px auto;
+            padding: 12px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Resume Analyzer Results</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Resume File</th>
+                <th>Matched Skills</th>
+                <th>Skill Match (%)</th>
+                <th>JD Similarity (%)</th>
+                <th>Final Score (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in tables %}
+            <tr>
+                <td>{{ row['Name'] }}</td>
+                <td>{{ row['Email'] }}</td>
+                <td>{{ row['File'] }}</td>
+                <td>{{ row['Matched_Skills'] }}</td>
+                <td>{{ row['Skill_Score'] }}</td>
+                <td>{{ row['Similarity_Score'] }}</td>
+                <td>{{ row['Final_Score'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form method="POST" action="/download">
+        <input type="hidden" name="csv_data" value="{{ csv_data }}">
+        <button class="download-btn" type="submit">Download CSV</button>
+    </form>
+</body>
+</html>

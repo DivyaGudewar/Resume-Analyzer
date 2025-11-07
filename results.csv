@@ -1,0 +1,3 @@
+filename,name,email,score,found_skills
+resume1.docx,John Doe,john.doe@example.com,71,"python, flask, sql, git, data analysis"
+resume2.pdf,John Doe,john.doe@example.com,71,"python, flask, sql, git, data analysis"
